@@ -1,0 +1,58 @@
+name: sync-client-releases
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to publish to the client repos (e.g. v0.0.1)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# Serialize per tag so duplicate release events don't race. The script
+# itself waits until tag-sync has published the matching client tag.
+concurrency:
+  group: apis-client-release-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repo: apis-go-client
+            repo_full: gonotelm-lab/apis-go-client
+          - repo: apis-nodejs-client
+            repo_full: gonotelm-lab/apis-nodejs-client
+    steps:
+      # Always use the default branch: for release events the default
+      # checkout is the tag commit, which may predate this workflow/script.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: |
+            .github/scripts
+          sparse-checkout-cone-mode: false
+      - name: Create App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: gonotelm-lab
+          repositories: ${{ matrix.repo }}
+      - name: Sync release
+        env:
+          SOURCE_REPO: ${{ github.repository }}
+          CLIENT_REPO: ${{ matrix.repo_full }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          SOURCE_GH_TOKEN: ${{ github.token }}
+          CLIENT_GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          WAIT_SECONDS: "300"
+        run: bash .github/scripts/sync-client-release.sh
