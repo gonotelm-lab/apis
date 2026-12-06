@@ -2,49 +2,9 @@ syntax = "proto3";
 
 package apps.notelm.dev.studiotask.v1;
 
-import "buf/validate/validate.proto";
-import "google/api/field_behavior.proto";
-import "google/protobuf/timestamp.proto";
+import "apps/notelm/dev/studiotask/v1/flow_task.proto";
 
 option go_package = "github.com/gonotelm-lab/apis-go-client/apps/notelm/dev/studiotask/v1;studiotaskv1";
-
-// FlowTask 是 flow 任务的只读视图，供管理面按 flow id 排查 Studio 产物生成。
-message FlowTask {
-  enum State {
-    STATE_UNSPECIFIED = 0;
-    STATE_INITED = 1;
-    STATE_RUNNING = 2;
-    STATE_DONE = 3;
-    STATE_FAILED = 4;
-    STATE_CANCELLED = 5;
-  }
-
-  string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string namespace = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
-  string task_type = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
-  bytes payload = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
-  bytes result = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
-  bytes error = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
-  State state = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
-  google.protobuf.Timestamp create_time = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
-  google.protobuf.Timestamp update_time = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
-  google.protobuf.Timestamp next_run_time = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
-  google.protobuf.Timestamp last_heartbeat_time = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
-  int64 max_retry = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
-  int32 attempt_no = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
-  int64 worker_id = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
-}
-
-message GetFlowTaskRequest {
-  string id = 1 [
-    (google.api.field_behavior) = REQUIRED,
-    (buf.validate.field).string.min_len = 1
-  ];
-}
-
-message GetFlowTaskResponse {
-  FlowTask task = 1;
-}
 
 service StudioTaskService {
   rpc GetFlowTask(GetFlowTaskRequest) returns (GetFlowTaskResponse);
