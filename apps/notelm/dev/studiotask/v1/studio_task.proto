@@ -8,8 +8,8 @@ import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/gonotelm-lab/apis-go-client/apps/notelm/dev/studiotask/v1;studiotaskv1";
 
-// FlowTask 是 flow 任务的只读视图，供管理面按 flow id 排查 Studio 产物生成。
-message FlowTask {
+// StudioTask 是 Studio 产物生成任务的只读视图，供管理面按任务 id 排查。
+message StudioTask {
   enum State {
     STATE_UNSPECIFIED = 0;
     STATE_INITED = 1;
@@ -35,13 +35,13 @@ message FlowTask {
   int64 worker_id = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
-message GetFlowTaskRequest {
+message GetStudioTaskRequest {
   string id = 1 [
     (google.api.field_behavior) = REQUIRED,
     (buf.validate.field).string.min_len = 1
   ];
 }
 
-message GetFlowTaskResponse {
-  FlowTask task = 1;
+message GetStudioTaskResponse {
+  StudioTask task = 1;
 }

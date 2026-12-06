@@ -2,10 +2,10 @@ syntax = "proto3";
 
 package apps.notelm.dev.studiotask.v1;
 
-import "apps/notelm/dev/studiotask/v1/flow_task.proto";
+import "apps/notelm/dev/studiotask/v1/studio_task.proto";
 
 option go_package = "github.com/gonotelm-lab/apis-go-client/apps/notelm/dev/studiotask/v1;studiotaskv1";
 
 service StudioTaskService {
-  rpc GetFlowTask(GetFlowTaskRequest) returns (GetFlowTaskResponse);
+  rpc GetStudioTask(GetStudioTaskRequest) returns (GetStudioTaskResponse);
 }
