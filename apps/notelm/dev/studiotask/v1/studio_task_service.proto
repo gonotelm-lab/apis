@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package apps.notelm.dev.studiotask.v1;
+
+import "apps/notelm/dev/studiotask/v1/studio_task.proto";
+
+option go_package = "github.com/gonotelm-lab/apis-go-client/apps/notelm/dev/studiotask/v1;studiotaskv1";
+
+service StudioTaskService {
+  rpc GetStudioTask(GetStudioTaskRequest) returns (GetStudioTaskResponse);
+  rpc CancelStudioTask(CancelStudioTaskRequest) returns (CancelStudioTaskResponse);
+}
