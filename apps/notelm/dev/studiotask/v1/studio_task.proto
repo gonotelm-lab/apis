@@ -45,3 +45,12 @@ message GetStudioTaskRequest {
 message GetStudioTaskResponse {
   StudioTask task = 1;
 }
+
+message CancelStudioTaskRequest {
+  string id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (buf.validate.field).string.min_len = 1
+  ];
+}
+
+message CancelStudioTaskResponse {}
