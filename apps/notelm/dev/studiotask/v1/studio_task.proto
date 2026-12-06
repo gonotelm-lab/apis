@@ -19,6 +19,7 @@ message StudioTask {
     STATE_CANCELLED = 5;
   }
 
+  // id 是 artifact id。
   string id = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
   string namespace = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
   string task_type = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
@@ -33,9 +34,12 @@ message StudioTask {
   int64 max_retry = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
   int32 attempt_no = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
   int64 worker_id = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // flow_task_id 是底层 flow 任务 id。
+  string flow_task_id = 15 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
 message GetStudioTaskRequest {
+  // artifact id
   string id = 1 [
     (google.api.field_behavior) = REQUIRED,
     (buf.validate.field).string.min_len = 1
@@ -47,6 +51,7 @@ message GetStudioTaskResponse {
 }
 
 message CancelStudioTaskRequest {
+  // artifact id
   string id = 1 [
     (google.api.field_behavior) = REQUIRED,
     (buf.validate.field).string.min_len = 1
